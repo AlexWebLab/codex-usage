@@ -66,6 +66,7 @@ const command = '"/Applications/Codex Usage.app/Contents/MacOS/CodexUsage" \\\n 
         <div class="hero-copy">
           <h1 id="hero-title">Your Codex allowance at a glance.</h1>
           <p class="intro">Keep browsing or working while Codex runs in the background. Your remaining allowance stays visible in the Mac menu bar.</p>
+          <a class="text-link" href="#agent-checkpoint">A checkpoint for your agents too</a>
         </div>
 
         <figure class="hero-figure">
@@ -103,7 +104,7 @@ const command = '"/Applications/Codex Usage.app/Contents/MacOS/CodexUsage" \\\n 
         </figure>
       </section>
 
-      <section class="agent shell" aria-labelledby="agent-title">
+      <section id="agent-checkpoint" class="agent shell" aria-labelledby="agent-title" tabindex="-1">
         <div>
           <h2 id="agent-title">Give your agent a checkpoint.</h2>
           <p>An agent running locally can check the same percentages and decide whether to pause or wrap up before hitting a limit. Checks use your existing Codex CLI sign-in and run without starting a model turn.</p>
