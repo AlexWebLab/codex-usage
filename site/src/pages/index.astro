@@ -1,0 +1,117 @@
+---
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/site.css';
+
+const title = 'Codex Usage for Mac | AlexWebLab';
+const description = 'See how much Codex usage you have left from your Mac menu bar. Check when your allowance resets and get a heads-up when it runs low.';
+const repository = 'https://github.com/AlexWebLab/codex-usage';
+const download = `${repository}/releases/latest/download/Codex-Usage-macOS-arm64.zip`;
+const source = `${repository}#build-from-source`;
+const canonical = Astro.site!;
+const shareImage = new URL('/images/usage-popover.png', canonical);
+const command = '"/Applications/Codex Usage.app/Contents/MacOS/CodexUsage" \\\n  --diagnose';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f5ed" />
+    <link rel="icon" href="/images/app-icon.png" type="image/png" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="Codex Usage showing two allowance windows and their reset times" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header shell">
+      <a class="wordmark" href="/">
+        <img src="/images/app-icon.png" width="36" height="36" alt="" />
+        Codex Usage
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="#install">Install</a>
+        <a href={repository}>GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="product-type">A macOS menu bar app</p>
+          <h1 id="hero-title">Know how much Codex you have left.</h1>
+          <p class="intro">See your remaining allowance while you work. Click for reset times and get a heads-up before you run low.</p>
+          <div class="actions">
+            <a class="download" href={download}><span class="download-icon" aria-hidden="true">↓</span> Download for Mac</a>
+            <a class="text-link" href={source}>Build from source</a>
+          </div>
+          <p class="requirements">Apple silicon, macOS 14 or later. Requires Codex CLI.</p>
+          <p class="first-open">The ZIP is unnotarized. macOS may ask for <a href="#first-open">first-launch approval</a>.</p>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="desktop">
+            <div class="desktop-bar">
+              <img class="menu-image" src="/images/menu-bar.png" width="143" height="30" alt="Closed menu bar showing 75% left for 5 hours and 42% left for 7 days" />
+            </div>
+            <div class="desktop-view">
+              <img class="usage-image" src="/images/usage-popover.png" width="340" height="407" fetchpriority="high" alt="Open Codex Usage showing both allowance windows, reset times, and when usage was last checked" />
+            </div>
+          </div>
+          <figcaption>In the menu bar and open for a closer look. Sample usage shown.</figcaption>
+        </figure>
+      </section>
+
+      <section class="feature shell" aria-labelledby="alerts-title">
+        <div class="feature-copy">
+          <h2 id="alerts-title">Get a heads-up while there’s still time.</h2>
+          <p>Turn on macOS notifications for when your remaining allowance crosses 20%, 10%, or 5%. You can also launch Codex Usage automatically at login.</p>
+          <div class="feature-detail">
+            <h3>See when it resets</h3>
+            <p>Click the menu bar for countdowns, exact reset times, and the last successful check. The app refreshes every minute while your Mac is awake and marks the last reading if it loses its connection.</p>
+          </div>
+        </div>
+        <figure class="settings-figure">
+          <img src="/images/settings-popover.png" width="340" height="517" loading="lazy" decoding="async" alt="Codex Usage Settings showing launch at login and low allowance alert options" />
+        </figure>
+      </section>
+
+      <section class="agent shell" aria-labelledby="agent-title">
+        <div>
+          <h2 id="agent-title">Give your agent a checkpoint.</h2>
+          <p>An agent running locally can check the same percentages and decide whether to pause or wrap up before hitting a limit. Checks use your existing Codex CLI sign-in and run without starting a model turn.</p>
+          <a class="text-link" href={`${repository}#check-allowance-from-a-terminal-or-agent`}>Read the agent instructions</a>
+        </div>
+        <pre class="terminal" aria-label="Run in Terminal"><code>{command}</code></pre>
+      </section>
+
+      <section id="install" class="install shell" aria-labelledby="install-title">
+        <div class="install-copy">
+          <h2 id="install-title">Install on your Mac.</h2>
+          <p>For Apple silicon Macs running macOS 14 or later.</p>
+          <div class="actions">
+            <a class="download" href={download}><span class="download-icon" aria-hidden="true">↓</span> Download for Mac</a>
+            <a class="text-link" href={source}>Build from source</a>
+          </div>
+        </div>
+        <ol class="install-steps">
+          <li>Install the <a href="https://learn.chatgpt.com/docs/cli">Codex CLI</a> and sign in with a ChatGPT account that has Codex access.</li>
+          <li>Open the GitHub ZIP, drag <strong>Codex Usage</strong> into Applications, and launch it from Finder.</li>
+          <li id="first-open">If macOS blocks this unnotarized build, open <strong>System Settings → Privacy &amp; Security</strong> after trying to launch it, and choose <strong>Open Anyway</strong> if available. <a href="https://support.apple.com/en-us/102445">Apple’s first-launch guide</a> covers the prompts.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footer shell">
+      <p>Codex Usage is an independent project by <a href="https://alexweblab.com/">AlexWebLab</a>.</p>
+      <a href={`${repository}/blob/main/LICENSE`}>MIT license</a>
+    </footer>
+  </body>
+</html>
