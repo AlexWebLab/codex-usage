@@ -10,7 +10,7 @@ const download = `${repository}/releases/latest/download/Codex-Usage-macOS-arm64
 const source = `${repository}#build-from-source`;
 const canonical = new URL('/', Astro.site);
 const shareImage = new URL('/images/social-card.png', canonical);
-const shareImageAlt = 'Codex Usage showing sample remaining allowance in the menu bar above a browser window';
+const shareImageAlt = 'Codex Usage showing sample remaining allowance in the macOS status area above Safari';
 const siteData = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -69,27 +69,14 @@ const command = '"/Applications/Codex Usage.app/Contents/MacOS/CodexUsage" \\\n 
         </div>
 
         <figure class="hero-figure">
-          <div class="desktop">
-            <div class="desktop-bar">
-              <div class="desktop-menus" aria-hidden="true"><strong>Browser</strong><span>File</span><span>View</span></div>
-              <div class="menu-readout">
-                <img src="/images/menu-bar.png" width="286" height="60" fetchpriority="high" alt="Closed menu bar showing 75% of the five-hour allowance and 42% of the weekly allowance remaining" />
-              </div>
-            </div>
-            <div class="desktop-view" aria-hidden="true">
-              <div class="browser-window">
-                <div class="browser-toolbar">
-                  <span class="browser-controls"></span>
-                  <span class="browser-address">example.com</span>
-                </div>
-                <div class="browser-page">
-                  <div class="browser-page-art"></div>
-                  <div class="browser-page-text"></div>
-                </div>
-              </div>
-            </div>
+          <div class="menu-capture">
+            <img src="/images/menu-bar-safari.png" width="688" height="198" fetchpriority="high" alt="Codex Usage in the macOS menu bar above Safari, showing 75% of the five-hour allowance and 42% of the weekly allowance remaining" />
           </div>
-          <figcaption>Codex Usage in the menu bar while browsing. Sample allowance shown.</figcaption>
+          <div class="menu-capture-detail" aria-hidden="true">
+            <span>Enlarged readout</span>
+            <img src="/images/menu-bar.png" width="286" height="60" alt="" />
+          </div>
+          <figcaption>Real macOS capture above Safari. Sample allowance shown.</figcaption>
         </figure>
 
         <div class="hero-actions">
