@@ -70,31 +70,16 @@ section[id], li[id] { scroll-margin-top: 2rem; }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
-  gap: clamp(1.75rem, 4.5vw, 4.8rem);
-  align-items: center;
+  grid-template-areas:
+    "copy preview"
+    "actions preview";
+  gap: 1.75rem clamp(1.75rem, 4.5vw, 4.8rem);
   padding-block: clamp(3.2rem, 6vw, 6.3rem);
 }
 
-.hero-copy { padding-block-end: 1rem; }
-
-.product-type {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 610;
-  margin-block-end: 1.4rem;
-}
-
-.product-type::before {
-  content: '';
-  inline-size: 0.65rem;
-  block-size: 0.65rem;
-  border: 1px solid #21856a;
-  border-radius: 50%;
-  background: var(--mint);
-}
+.hero-copy { grid-area: copy; align-self: end; }
+.hero-actions { grid-area: actions; align-self: start; }
+.hero-figure { grid-area: preview; align-self: center; min-width: 0; }
 
 h1, h2 {
   font-weight: 660;
@@ -109,7 +94,7 @@ h3 { font-size: 1.18rem; font-weight: 670; letter-spacing: -0.03em; }
 
 .intro {
   max-width: 29rem;
-  margin-block: 1.55rem 1.9rem;
+  margin-block-start: 1.35rem;
   font-size: clamp(1.12rem, 1.6vw, 1.3rem);
   line-height: 1.5;
   color: var(--muted);
@@ -171,25 +156,40 @@ h3 { font-size: 1.18rem; font-weight: 670; letter-spacing: -0.03em; }
 }
 
 .desktop-bar {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  min-height: 2.7rem;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
-  padding-inline: 1.1rem;
-  border-bottom: 1px solid #ffffff1c;
-  background: #0d18295e;
+  gap: 0.55rem;
+  padding: 0.7rem clamp(0.65rem, 2vw, 1.15rem);
+  border-bottom: 1px solid #ffffff24;
+  background: #101d2c;
 }
 
-.menu-image { width: 9rem; }
+.desktop-menus {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 0.85rem);
+  color: #b8c8cc;
+  font-size: 0.76rem;
+}
+
+.desktop-menus strong { color: #e2ebe8; font-weight: 650; }
+
+.menu-readout {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--mint);
+  border-radius: 0.55rem;
+  background: #1d3444;
+  box-shadow: 0 0 0 3px #91efc917;
+}
+
+.menu-readout img { width: clamp(9.8rem, 17vw, 13.1rem); }
 
 .desktop-view {
   position: relative;
-  display: flex;
-  justify-content: flex-end;
-  padding: 3.2rem clamp(0.8rem, 3vw, 2.65rem) clamp(1.3rem, 3.6vw, 3.25rem);
+  padding: clamp(0.85rem, 4vw, 2.9rem) clamp(0.75rem, 4vw, 2.9rem);
 }
 
 .desktop-view::before {
@@ -202,12 +202,77 @@ h3 { font-size: 1.18rem; font-weight: 670; letter-spacing: -0.03em; }
     repeating-radial-gradient(ellipse 45% 72% at 9% 111%, transparent 0 18%, #b3f6e022 18.35% 18.8%, transparent 19.05% 22%);
 }
 
-.usage-image {
-  width: min(100%, 22.4rem);
-  align-self: flex-start;
-  border-radius: 0.95rem;
-  background: #fafafa;
-  box-shadow: 0 1rem 3rem #050c17a3;
+.browser-window {
+  max-width: 31rem;
+  min-width: 0;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid #a7b8b950;
+  border-radius: 0.8rem;
+  background: #b5c2c0;
+  box-shadow: 0 0.75rem 2.25rem #0a152a80;
+}
+
+.browser-toolbar {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem clamp(0.55rem, 1.9vw, 1rem);
+  background: #82989e;
+}
+
+.browser-controls {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: #d4dfdf;
+  box-shadow: 0.5rem 0 #d4dfdf, 1rem 0 #d4dfdf;
+}
+
+.browser-address {
+  width: min(100%, 13rem);
+  justify-self: center;
+  border-radius: 0.25rem;
+  background: #a5b8ba;
+  color: #213941;
+  font-size: 0.7rem;
+  line-height: 1.35rem;
+  text-align: center;
+}
+
+.browser-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.85rem, 2.5vw, 2rem);
+  min-height: clamp(6.25rem, 18vw, 15.5rem);
+  padding: clamp(0.8rem, 3vw, 2rem);
+}
+
+.browser-page-art {
+  aspect-ratio: 4 / 3;
+  border-radius: 0.4rem;
+  background:
+    linear-gradient(153deg, transparent 52%, #587778 52.5% 72%, #466165 72.5%),
+    radial-gradient(circle at 69% 32%, #c9dacc 10%, transparent 11%),
+    #8ca8a6;
+}
+
+.browser-page-text::before, .browser-page-text::after {
+  content: '';
+  display: block;
+  border-radius: 1rem;
+  background: #647d80;
+}
+
+.browser-page-text::before { width: 82%; height: 0.5rem; margin-block-end: 0.75rem; }
+.browser-page-text::after {
+  width: 100%;
+  height: 0.23rem;
+  margin-block-end: 0.86rem;
+  opacity: 0.66;
+  box-shadow: 0 0.43rem #647d80, 0 0.86rem #647d80;
 }
 
 figcaption {
@@ -239,7 +304,7 @@ figcaption {
 .feature-detail { margin-block-start: 2rem; padding-block-start: 1.45rem; border-top: 1px solid var(--rule); }
 .feature-detail p { margin-block-start: 0.45rem; }
 
-.settings-figure {
+.detail-figure {
   grid-column: 1;
   grid-row: 1;
   display: grid;
@@ -250,7 +315,7 @@ figcaption {
   background: var(--mint-wash);
 }
 
-.settings-figure img {
+.detail-figure img {
   width: min(100%, 19rem);
   border: 1px solid #1423321a;
   border-radius: 0.9rem;
@@ -317,21 +382,20 @@ figcaption {
 @media (max-width: 58rem) {
   .hero { gap: 1.65rem; }
   h1 { font-size: clamp(3rem, 6.5vw, 4rem); }
-  .hero-figure { align-self: center; }
+  .desktop-menus span { display: none; }
   .feature { gap: 2rem; }
 }
 
 @media (max-width: 45rem) {
   .header { min-height: 4.5rem; }
   .hero, .feature, .agent, .install { grid-template-columns: minmax(0, 1fr); }
-  .hero { gap: 2rem; }
-  .hero-copy { padding-block-end: 0; }
+  .hero {
+    grid-template-areas: "copy" "preview" "actions";
+    gap: 1.35rem;
+  }
   h1 { font-size: clamp(2.85rem, 10vw, 4.35rem); max-width: 13ch; }
-  .product-type { margin-block-end: 0.9rem; }
-  .intro { margin-block: 1.1rem 1.35rem; }
-  .desktop-view { padding: 3.2rem 1rem 1.35rem; }
-  .usage-image { width: min(100%, 20rem); }
-  .feature-copy, .settings-figure { grid-column: auto; grid-row: auto; }
+  .intro { margin-block-start: 1rem; }
+  .feature-copy, .detail-figure { grid-column: auto; grid-row: auto; }
   .feature-copy h2, .agent h2 { max-width: 15ch; }
   .feature p, .agent p { max-width: 48ch; }
   .footer { padding-block-end: 1.5rem; }
